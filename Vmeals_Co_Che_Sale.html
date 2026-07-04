@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Vmeals — Cơ chế lương & hoa hồng đội Sale HoReCa/GT</title>
+<style>
+  :root{
+    --green-dark:#2E7D32;
+    --green-mid:#43965a;
+    --green-light:#E8F5E9;
+    --green-pale:#F1F8E9;
+    --orange:#FFF3E0;
+    --orange-text:#8a5a12;
+    --text:#232323;
+    --muted:#5a5a55;
+    --border:#c9dfc9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:"Times New Roman", Times, serif;
+    color:var(--text);
+    background:#ffffff;
+    margin:0;
+    padding:0;
+    line-height:1.5;
+  }
+  .page{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 28px 48px;
+  }
+  .banner{
+    background:var(--green-dark);
+    color:#ffffff;
+    padding:34px 28px 26px;
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .banner h1{
+    margin:0 0 6px;
+    font-size:26px;
+    letter-spacing:0.3px;
+  }
+  .banner p{
+    margin:0;
+    font-size:14px;
+    color:#dfeee1;
+    font-style:italic;
+  }
+  h2.section-title{
+    color:var(--green-dark);
+    font-size:19px;
+    border-bottom:2px solid var(--green-dark);
+    padding-bottom:6px;
+    margin:38px 0 14px;
+  }
+  .role-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:8px;
+  }
+  .role-card{
+    border:1px solid var(--border);
+    border-top:4px solid var(--green-dark);
+    padding:16px 16px 14px;
+    background:var(--green-pale);
+  }
+  .role-card h3{
+    margin:0 0 8px;
+    color:var(--green-dark);
+    font-size:16px;
+  }
+  .role-card .big{
+    font-size:22px;
+    font-weight:bold;
+    color:var(--green-dark);
+    margin:2px 0;
+  }
+  .role-card .lbl{
+    font-size:12.5px;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+  .role-card ul{
+    margin:0;
+    padding-left:18px;
+    font-size:13px;
+  }
+  .role-card li{margin-bottom:4px;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:10px 0 6px;
+    font-size:14px;
+  }
+  th{
+    background:var(--green-dark);
+    color:#ffffff;
+    text-align:left;
+    padding:8px 10px;
+    font-weight:normal;
+  }
+  td{
+    padding:7px 10px;
+    border-bottom:1px solid var(--border);
+  }
+  tr:nth-child(even) td{background:var(--green-light);}
+  tr.total td{
+    font-weight:bold;
+    background:#cfe8d0;
+    border-top:2px solid var(--green-dark);
+  }
+  .note{
+    background:var(--orange);
+    color:var(--orange-text);
+    font-size:12.5px;
+    font-style:italic;
+    padding:9px 12px;
+    border-left:3px solid #e0a63a;
+    margin:10px 0 4px;
+  }
+  .hook{
+    border:2px solid var(--green-dark);
+    background:var(--green-pale);
+    padding:18px 20px;
+    margin:18px 0;
+  }
+  .hook h3{
+    margin:0 0 4px;
+    color:var(--green-dark);
+    font-size:17px;
+  }
+  .flow{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:14px 0 8px;
+    font-size:13px;
+    flex-wrap:wrap;
+  }
+  .flow .step{
+    background:#ffffff;
+    border:1px solid var(--green-dark);
+    color:var(--green-dark);
+    padding:8px 12px;
+    text-align:center;
+    flex:1;
+    min-width:130px;
+  }
+  .flow .arrow{
+    color:var(--green-dark);
+    font-size:16px;
+    font-weight:bold;
+  }
+  .kpi-steps{
+    display:flex;
+    gap:10px;
+    margin:12px 0;
+    flex-wrap:wrap;
+  }
+  .kpi-steps .step{
+    flex:1;
+    min-width:150px;
+    border:1px solid var(--border);
+    padding:10px 12px;
+    font-size:12.5px;
+    background:var(--green-light);
+  }
+  .kpi-steps .step b{
+    display:block;
+    color:var(--green-dark);
+    font-size:13px;
+    margin-bottom:3px;
+  }
+  .footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:11.5px;
+    font-style:italic;
+    margin-top:40px;
+    border-top:1px solid var(--border);
+    padding-top:12px;
+  }
+  .example{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  @media print{
+    .banner{background:var(--green-dark) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <h1>CƠ CHẾ LƯƠNG &amp; HOA HỒNG — ĐỘI SALE HORECA / GT</h1>
+  <p>Vmeals · Áp dụng từ tháng 7/2026 · Lưu hành nội bộ</p>
+</div>
+
+<div class="page">
+
+  <h2 class="section-title">Tổng quan 3 vị trí</h2>
+  <div class="role-grid">
+    <div class="role-card">
+      <h3>Trưởng phòng kinh doanh</h3>
+      <div class="big">6 – 8tr</div>
+      <p class="lbl">lương cứng / tháng</p>
+      <ul>
+        <li>Mở điểm cá nhân: 80.000đ/điểm</li>
+        <li>Hoa hồng doanh số cá nhân: theo bảng luỹ tiến</li>
+        <li>Override mở điểm đội: 20.000đ/điểm</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <h3>Nhân viên Sale</h3>
+      <div class="big">3,5tr</div>
+      <p class="lbl">lương cứng / tháng</p>
+      <ul>
+        <li>Mở điểm: 80.000đ/điểm</li>
+        <li>Hoa hồng doanh số: theo bảng luỹ tiến</li>
+        <li>KPI tối thiểu: 400 – 450 gói/tháng</li>
+        <li>Giới thiệu tuyển dụng: 100.000đ</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <h3>Cộng tác viên (CTV)</h3>
+      <div class="big">100k</div>
+      <p class="lbl">/ điểm mở, không lương cứng</p>
+      <ul>
+        <li>Không hoa hồng doanh số</li>
+        <li>Chỉ nhận 1 lần khi điểm đạt mốc</li>
+        <li>Không cần theo dõi sản lượng</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title">I. Trưởng phòng kinh doanh</h2>
+  <table>
+    <tr><th>Thành phần</th><th>Mức</th><th>Ghi chú</th></tr>
+    <tr><td>Lương cứng</td><td>6.000.000 – 8.000.000 ₫</td><td>Cố định hàng tháng</td></tr>
+    <tr><td>Mở điểm bán cá nhân</td><td>80.000 ₫/điểm</td><td>Ngang mức sale, tại mốc 50 gói</td></tr>
+    <tr><td>Hoa hồng doanh số cá nhân</td><td>Theo bảng luỹ tiến (mục IV)</td><td>Nếu tự bán hàng</td></tr>
+    <tr><td>Override mở điểm của đội</td><td>20.000 ₫/điểm</td><td>Mỗi điểm sale dưới trướng mở được</td></tr>
+  </table>
+  <div class="note">Trưởng phòng KHÔNG nhận phần trăm hoa hồng theo gói mà sale dưới trướng bán được — chỉ nhận override trên việc mở điểm, không phải trên doanh số bán của đội.</div>
+
+  <h2 class="section-title">II. Nhân viên Sale</h2>
+  <table>
+    <tr><th>Thành phần</th><th>Mức</th><th>Ghi chú</th></tr>
+    <tr><td>Lương cứng</td><td>3.500.000 ₫</td><td>Cố định hàng tháng</td></tr>
+    <tr><td>Mở điểm bán mới</td><td>80.000 ₫/điểm</td><td>Tại mốc 50 gói (mục V)</td></tr>
+    <tr><td>Hoa hồng doanh số</td><td>Theo bảng luỹ tiến (mục IV)</td><td>Tính theo tháng</td></tr>
+    <tr><td>Giới thiệu tuyển dụng</td><td>100.000 ₫</td><td>Khi ứng viên qua thử việc (mục VI)</td></tr>
+  </table>
+  <div class="note">Sàn KPI tối thiểu: 400 – 450 gói/tháng (áp dụng từ tháng thứ 3, sau 2 tháng đầu làm quen thị trường). Xem lộ trình xử lý không đạt KPI bên dưới.</div>
+
+  <h2 class="section-title">III. Cộng tác viên (CTV)</h2>
+  <table>
+    <tr><th>Thành phần</th><th>Mức</th><th>Ghi chú</th></tr>
+    <tr><td>Lương cứng</td><td>Không có</td><td>Không ràng buộc lao động toàn thời gian</td></tr>
+    <tr><td>Mở điểm bán</td><td>100.000 ₫/điểm</td><td>Bắt buộc đạt mốc 50 gói (mục V)</td></tr>
+    <tr><td>Hoa hồng doanh số</td><td>Không có</td><td>Chỉ nhận 1 lần lúc mở điểm, tránh hưởng hoa hồng lâu dài</td></tr>
+  </table>
+
+  <h2 class="section-title">IV. Bảng hoa hồng doanh số — luỹ tiến bậc thang</h2>
+  <table>
+    <tr><th>Sản lượng tháng</th><th>Hoa hồng/gói</th></tr>
+    <tr><td>Gói thứ 1 – 1.000</td><td>300 ₫</td></tr>
+    <tr><td>Gói thứ 1.001 – 3.000</td><td>500 ₫</td></tr>
+    <tr><td>Gói thứ 3.001 trở lên</td><td>800 ₫</td></tr>
+  </table>
+  <p class="example">Mỗi bậc chỉ tính trên phần sản lượng thuộc bậc đó — ví dụ bán 1.200 gói/tháng: 1.000 gói đầu × 300₫ + 200 gói còn lại × 500₫ = 400.000 ₫. Áp dụng chung cho Sale và Trưởng phòng (phần tự bán).</p>
+
+  <h2 class="section-title">V. Điều kiện chung — mốc 50 gói</h2>
+  <div class="note">Thưởng mở điểm (80k hoặc 100k) chỉ được trả khi điểm bán đó đã đạt tích luỹ 50 gói — áp dụng cho cả Trưởng phòng, Sale và CTV. Đây là điều kiện tiên quyết, đảm bảo thưởng luôn đi sau doanh số thực tế đã chứng minh.</div>
+
+  <div class="hook">
+    <h3>VI. Cơ chế tuyển dụng — hook giảm chi phí tuyển dụng</h3>
+    <p style="margin:2px 0 6px; font-size:13px;">Sale giới thiệu người quen vào làm sale, được thưởng khi ứng viên chính thức qua thử việc.</p>
+    <div class="flow">
+      <div class="step">Sale giới thiệu ứng viên</div>
+      <div class="arrow">→</div>
+      <div class="step">Trưởng phòng phỏng vấn, duyệt</div>
+      <div class="arrow">→</div>
+      <div class="step">Ứng viên qua thử việc</div>
+      <div class="arrow">→</div>
+      <div class="step">Sale giới thiệu nhận 100.000 ₫</div>
+    </div>
+    <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">Tận dụng mạng lưới quen biết sẵn có của đội sale, giảm chi phí đăng tuyển/agency, đồng thời có vòng duyệt của Trưởng phòng để kiểm soát chất lượng đầu vào.</p>
+  </div>
+
+  <h2 class="section-title">VII. Sàn KPI Sale &amp; lộ trình xử lý</h2>
+  <div class="kpi-steps">
+    <div class="step"><b>Tháng 1 – 2</b>Miễn/giảm KPI, thời gian làm quen thị trường và mở điểm ban đầu</div>
+    <div class="step"><b>Từ tháng 3</b>Áp sàn 400 – 450 gói/tháng, tính theo trung bình trượt 2 – 3 tháng</div>
+    <div class="step"><b>Dưới sàn 2 tháng liên tiếp</b>Cảnh báo, lập kế hoạch cải thiện (PIP) cùng Trưởng phòng</div>
+    <div class="step"><b>Vẫn dưới sàn sau PIP</b>Chấm dứt hợp đồng lao động</div>
+  </div>
+  <div class="note">Cần văn bản hoá sàn KPI thành quy chế đánh giá mức độ hoàn thành công việc, công bố công khai trước khi áp dụng, để đảm bảo đúng quy định của Bộ luật Lao động khi chấm dứt hợp đồng vì không đạt yêu cầu công việc.</div>
+
+  <div class="footer">Vmeals — Tài liệu nội bộ · Phòng Kinh doanh</div>
+</div>
+</body>
+</html>
